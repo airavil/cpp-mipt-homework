@@ -48,7 +48,10 @@ public:
     float distance(const Point& p) const
     {
         float d = center.distance(p) - radius;
-        return d < 0 ? 0 : d;
+        if (d < 0)
+            return 0;
+        else
+            return d;
     }
 
     bool isColliding(const Circle& c) const
